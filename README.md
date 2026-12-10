@@ -71,6 +71,8 @@ Sistema informativo sui reattori di potenza (PRIS) dell'IAEA
 
 Associazione Mondiale Nucleare (WNA)
 
+Schede tecniche di reattori di IV generazione e in fase di design sul database ARIS (Advanced Reactors Information System)
+
 Wikidata (per riconciliazione Linked Open Data tramite owl:sameAs)
 
 ISO 12749-5:2018(en)
