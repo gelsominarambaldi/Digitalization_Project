@@ -9,7 +9,7 @@ L'ontologia modella l'architettura dell'edificio nucleare (strutture di contenim
 
 PWR (Pressurized Water Reactor) — Vogtle Unit 3 (USA, Gen III+): spettro termico, acqua leggera pressurizzata (155 bar), generatori di vapore separati e doppio contenimento con sistemi passivi.
 
-BWR (Boiling Water Reactor) — Leibstadt NPP (Svizzera, Gen II): spettro termico, ebollizione diretta nel nocciolo (71 bar), ciclo diretto senza generatori di vapore separati e contenimento Mark III (drywell/wetwell).
+ABWR (Advanced Boiling Water Reactor) — Kashiwazaki-Kariwa NPP, Unità 6/7 (Giappone, Gen III): spettro termico, ebollizione diretta nel nocciolo (71,7 bar), ciclo diretto senza generatori di vapore separati con pompe interne di ricircolo (RIP) e contenimento in cemento armato RCCV (drywell/wetwell).
 
 LFR (Lead-cooled Fast Reactor) — ALFRED (Gen IV): spettro rapido (senza moderatore), refrigerante a piombo liquido a pressione quasi atmosferica, configurazione pool-type e circuito secondario a vapore.
 
