@@ -1,0 +1,862 @@
+@prefix : <http://www.semanticweb.org/nuclear-ontology#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix nuci: <http://www.semanticweb.org/nuclear-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/nuclear-ontology#> .
+
+<http://www.semanticweb.org/nuclear-ontology#> rdf:type owl:Ontology ;
+                                                rdfs:isDefinedBy <https://www.iso.org/obp/ui/> ,
+                                                                 <https://www.nrc.gov/education-regulatory-research/glossary> ;
+                                                rdfs:label "Nuclear building and reactors ontology (AP1000, ABWR, ALFRED)"@en ;
+                                                owl:versionInfo "3.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://xmlns.com/foaf/0.1/homepage
+foaf:homepage rdf:type owl:AnnotationProperty ;
+              rdfs:label "homepage"@en .
+
+
+###  http://xmlns.com/foaf/0.1/name
+foaf:name rdf:type owl:AnnotationProperty ;
+          rdfs:label "name"@en .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/nuclear-ontology#designedBy
+nuci:designedBy rdf:type owl:ObjectProperty ;
+                rdfs:domain nuci:NuclearReactor ;
+                rdfs:range foaf:Organization ;
+                rdfs:comment "Links a nuclear reactor to the organization or consortium that designed it (FOAF)."@en ;
+                rdfs:label "designed by"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasBuilding
+nuci:hasBuilding rdf:type owl:ObjectProperty ;
+                 rdfs:domain nuci:NuclearReactor ;
+                 rdfs:range nuci:NuclearIsland ;
+                 rdfs:comment "Links a reactor to its main reactor building."@en ;
+                 rdfs:label "has building"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasContainment
+nuci:hasContainment rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf nuci:hasBuilding ,
+                                       nuci:hasDirectPart ;
+                    rdfs:domain nuci:NuclearReactor ;
+                    rdfs:range nuci:ContainmentAndBuilding ;
+                    rdfs:comment "Level 1: links a reactor to its reactor building and containment system."@en ;
+                    rdfs:label "has containment"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasCoolant
+nuci:hasCoolant rdf:type owl:ObjectProperty ;
+                rdfs:domain nuci:NuclearReactor ;
+                rdfs:range nuci:Coolant ;
+                rdfs:comment "Primary coolant medium of the reactor."@en ;
+                rdfs:label "has coolant"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasCoreComponent
+nuci:hasCoreComponent rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf nuci:hasDirectPart ;
+                      rdfs:domain nuci:ReactorCore ;
+                      rdfs:range nuci:CoreComponent ;
+                      rdfs:comment "Level 2: links a reactor core to its internal assemblies (fuel, control rods, moderator/reflector)."@en ;
+                      rdfs:label "has core component"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasDirectPart
+nuci:hasDirectPart rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf nuci:hasPart ;
+                   rdfs:comment "One hierarchical step down only: avoids pulling in deeper levels."@en ;
+                   rdfs:label "has direct part"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasFuel
+nuci:hasFuel rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf nuci:hasCoreComponent ;
+             rdfs:domain nuci:ReactorCore ;
+             rdfs:range nuci:FuelAssembly ;
+             rdfs:comment "Links a reactor core specifically to its fuel assembly."@en ;
+             rdfs:label "has fuel"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasModerator
+nuci:hasModerator rdf:type owl:ObjectProperty ;
+                  rdfs:domain nuci:NuclearReactor ;
+                  rdfs:range nuci:Moderator ;
+                  rdfs:comment "Neutron moderator of the reactor (nuci:Unmoderated if absent)."@en ;
+                  rdfs:label "has moderator"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasPart
+nuci:hasPart rdf:type owl:ObjectProperty ,
+                      owl:TransitiveProperty ;
+             rdfs:comment "Transitive compositional relation traversing the entire reactor tree down to materials."@en ;
+             rdfs:label "has part"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasPrimarySystem
+nuci:hasPrimarySystem rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf nuci:hasDirectPart ;
+                      rdfs:domain nuci:NuclearReactor ;
+                      rdfs:range nuci:PrimaryCircuitElement ;
+                      rdfs:comment "Level 1: links a reactor to its core and primary circuit elements."@en ;
+                      rdfs:label "has primary system"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasSecondarySystem
+nuci:hasSecondarySystem rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf nuci:hasDirectPart ;
+                        rdfs:domain nuci:NuclearReactor ;
+                        rdfs:range nuci:SecondaryCircuitElement ;
+                        rdfs:comment "Level 1: links a reactor to its steam generators and/or steam turbine."@en ;
+                        rdfs:label "has secondary system"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasSpectrum
+nuci:hasSpectrum rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain nuci:NuclearReactor ;
+                 rdfs:range nuci:NeutronSpectrum ;
+                 rdfs:comment "Neutron spectrum in which the reactor operates (functional: at most one)."@en ;
+                 rdfs:label "has spectrum"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#madeOfMaterial
+nuci:madeOfMaterial rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf nuci:hasDirectPart ;
+                    rdfs:range nuci:MaterialOrMedium ;
+                    rdfs:comment "Level 3: links a physical component to its fuel, absorber, structural, reflector, or coolant material."@en ;
+                    rdfs:label "made of material"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/nuclear-ontology#hasCoolantPhaseChange
+nuci:hasCoolantPhaseChange rdf:type owl:DatatypeProperty ;
+                           rdfs:domain nuci:NuclearReactor ;
+                           rdfs:range rdfs:Literal ;
+                           rdfs:comment "True if the primary coolant boils inside the core (direct cycle)."@en ;
+                           rdfs:label "has coolant phase change"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#hasSeparateSteamGenerator
+nuci:hasSeparateSteamGenerator rdf:type owl:DatatypeProperty ;
+                               rdfs:domain nuci:NuclearReactor ;
+                               rdfs:range rdfs:Literal ;
+                               rdfs:comment "True if steam generators are housed in separate vessels outside the reactor vessel."@en ;
+                               rdfs:label "has separate steam generator"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#outletTemperatureC
+nuci:outletTemperatureC rdf:type owl:DatatypeProperty ;
+                        rdfs:domain nuci:NuclearReactor ;
+                        rdfs:range rdfs:Literal ;
+                        rdfs:comment "Core coolant outlet temperature in degrees Celsius."@en ;
+                        rdfs:label "outlet temperature (°C)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#primaryPressureBar
+nuci:primaryPressureBar rdf:type owl:DatatypeProperty ;
+                        rdfs:domain [ rdf:type owl:Class ;
+                                      owl:unionOf ( nuci:NuclearReactor
+                                                    nuci:PrimaryCircuitElement
+                                                  )
+                                    ] ;
+                        rdfs:range rdfs:Literal ;
+                        rdfs:comment "Operating pressure of the primary circuit in bar."@en ;
+                        rdfs:label "primary pressure (bar)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#thermalEfficiencyPct
+nuci:thermalEfficiencyPct rdf:type owl:DatatypeProperty ;
+                          rdfs:domain nuci:NuclearReactor ;
+                          rdfs:range rdfs:Literal ;
+                          rdfs:comment "Net or gross thermal efficiency of the power cycle (%)."@en ;
+                          rdfs:label "thermal efficiency (%)"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/nuclear-ontology#AbsorberMaterial
+nuci:AbsorberMaterial rdf:type owl:Class ;
+                      rdfs:subClassOf nuci:MaterialOrMedium ;
+                      rdfs:isDefinedBy "https://www.iso.org/obp/ui#iso:std:iso:12749:-3:ed-2:v1:en:term:3.1.16"@en ;
+                      rdfs:label "Absorber material"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#BoilingWaterReactor
+nuci:BoilingWaterReactor rdf:type owl:Class ;
+                         rdfs:subClassOf nuci:ThermalReactor ;
+                         rdfs:comment "ISO 12749-1: Light-water-cooled and moderated reactor in which the primary coolant is allowed to boil in the core to generate steam directly for the turbine."@en ;
+                         rdfs:isDefinedBy "https://www.iso.org/obp/ui#iso:std:iso:12749:-5:ed-2:v1:en:term:3.3.1.13"@en ;
+                         rdfs:label "BWR"@en ,
+                                    "Boiling water reactor"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#CircuitElement
+nuci:CircuitElement rdf:type owl:Class ;
+                    rdfs:comment "Physical plant components belonging to primary or secondary heat-transfer systems."@en ;
+                    rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso-iec:14776:-121:ed-1:v1:en:term:3.1.16"@en ;
+                    rdfs:label "Circuit element"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ContainmentAndBuilding
+nuci:ContainmentAndBuilding rdf:type owl:Class ;
+                            rdfs:subClassOf nuci:NuclearIsland ;
+                            rdfs:comment "Leak-tight structure enclosing the reactor and primary circuit to prevent release of radioactive substances."@en ,
+                                         "Level-1 macro-element: reactor building together with its sealed safety containment system."@en ;
+                            rdfs:isDefinedBy "https://www.iso.org/obp/ui#iso:std:iso:12749:-5:ed-1:v1:en:term:3.7.5"@en ;
+                            rdfs:label "Reactor building and containment"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ControlRodAssembly
+nuci:ControlRodAssembly rdf:type owl:Class ;
+                        rdfs:subClassOf nuci:CoreComponent ;
+                        rdfs:comment "ISO 12749-1: Movable neutron-absorbing assembly used to control reactivity and shut down the reactor."@en ;
+                        rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:7967:-11:ed-2:v1:en:term:3.3.44"@en ;
+                        rdfs:label "Control rod assembly"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Coolant
+nuci:Coolant rdf:type owl:Class ;
+             rdfs:subClassOf nuci:MaterialOrMedium ;
+             rdfs:comment "ISO 12749-1: Fluid circulated through a nuclear reactor to remove or transfer heat."@en ;
+             rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:31510:ed-1:v1:en:term:3.2.2"@en ;
+             rdfs:label "Coolant"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#CoreComponent
+nuci:CoreComponent rdf:type owl:Class ;
+                   rdfs:subClassOf nuci:PrimaryCircuitElement ;
+                   rdfs:comment "Structural or functional assembly inside the reactor core (fuel, control rods, moderator/reflector)."@en ;
+                   rdfs:label "Core component"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#FastReactor
+nuci:FastReactor rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( nuci:NuclearReactor
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty nuci:hasSpectrum ;
+                                                              owl:hasValue nuci:FastSpectrum
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] ;
+                 rdfs:subClassOf nuci:NuclearReactor ;
+                 owl:disjointWith nuci:ThermalReactor ;
+                 rdfs:comment "ISO 12749-1: Nuclear reactor in which fission is induced predominantly by fast neutrons without a moderator."@en ;
+                 rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.3.1.7"@en ;
+                 rdfs:label "Fast reactor"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#FuelAssembly
+nuci:FuelAssembly rdf:type owl:Class ;
+                  rdfs:subClassOf nuci:CoreComponent ;
+                  rdfs:comment "ISO 12749-3: Grouping of nuclear fuel elements that remains intact during charging and discharging of a reactor core."@en ;
+                  rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:10979:ed-2:v1:en:term:3.1"@en ;
+                  rdfs:label "Fuel assembly"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#FuelMaterial
+nuci:FuelMaterial rdf:type owl:Class ;
+                  rdfs:subClassOf nuci:MaterialOrMedium ;
+                  rdfs:comment "ISO 12749-3: A fuel material is any substance that can react with other materials to release energy, typically as heat, which can then be converted into mechanical work, used for heating, cooking, or other purposes"@en ;
+                  rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-3:ed-2:v1:en:term:3.2.1"@en ;
+                  rdfs:label "Fuel material"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#LeadCooledFastReactor
+nuci:LeadCooledFastReactor rdf:type owl:Class ;
+                           rdfs:subClassOf nuci:FastReactor ;
+                           rdfs:comment "ISO 12749-1: Fast neutron reactor using molten lead or lead-bismuth eutectic as primary coolant."@en ;
+                           rdfs:label "LFR"@en ,
+                                      "Lead-cooled fast reactor"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#MaterialOrMedium
+nuci:MaterialOrMedium rdf:type owl:Class ;
+                      rdfs:comment "Tree level 3: coolant fluids, moderators, nuclear fuels, absorbers, and structural materials."@en ;
+                      rdfs:label "Material or medium"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Moderator
+nuci:Moderator rdf:type owl:Class ;
+               rdfs:subClassOf nuci:MaterialOrMedium ;
+               rdfs:comment "ISO 12749-1: Material used to reduce neutron kinetic energy by elastic scattering without appreciable capture."@en ;
+               rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.1.5.1.2"@en ;
+               rdfs:label "Moderator"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ModeratorMedium
+nuci:ModeratorMedium rdf:type owl:Class ;
+                     rdfs:subClassOf nuci:CoreComponent ;
+                     rdfs:comment "Core region/component acting as neutron moderator (tree level 2); the substance itself belongs to nuci:Moderator."@en ;
+                     rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.1.5.1.2"@en ;
+                     rdfs:label "Moderator medium (core component)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#NeutronSpectrum
+nuci:NeutronSpectrum rdf:type owl:Class ;
+                     rdfs:comment "Energy distribution regime of neutrons sustaining the chain reaction."@en ;
+                     rdfs:label "Neutron spectrum"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#NuclearIsland
+nuci:NuclearIsland rdf:type owl:Class ;
+                   rdfs:comment "Physical civil structure housing the nuclear steam supply system."@en ;
+                   rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.1.5"@en ;
+                   rdfs:label "NuclearIsland"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#NuclearReactor
+nuci:NuclearReactor rdf:type owl:Class ;
+                    rdfs:comment "ISO 12749-1: System in which a controlled, self-sustaining nuclear fission chain reaction is maintained."@en ;
+                    rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.1.2"@en ;
+                    rdfs:label "Nuclear reactor"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#PressurizedWaterReactor
+nuci:PressurizedWaterReactor rdf:type owl:Class ;
+                             rdfs:subClassOf nuci:ThermalReactor ;
+                             rdfs:comment "ISO 12749-1: Thermal reactor cooled and moderated by light water under high pressure with separate steam generators."@en ;
+                             rdfs:isDefinedBy "https://www.iso.org/obp/ui#iso:std:iso:12749:-5:ed-2:v1:en:term:3.3.1.14"@en ;
+                             rdfs:label "PWR"@en ,
+                                        "Pressurized water reactor"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Pressurizer
+nuci:Pressurizer rdf:type owl:Class ;
+                 rdfs:subClassOf nuci:PrimaryCircuitElement ;
+                 rdfs:comment "ISO 12749-1: Component regulating primary system pressure in a PWR to prevent bulk boiling."@en ;
+                 rdfs:isDefinedBy "https://www.nrc.gov/education-regulatory-research/glossary/pressurizer"@en ;
+                 rdfs:label "Pressurizer"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#PrimaryCircuitElement
+nuci:PrimaryCircuitElement rdf:type owl:Class ;
+                           rdfs:subClassOf nuci:CircuitElement ;
+                           owl:disjointWith nuci:SecondaryCircuitElement ;
+                           rdfs:comment "Component belonging to the primary reactor coolant system."@en ;
+                           rdfs:label "Primary circuit element"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#PrimaryPoolVessel
+nuci:PrimaryPoolVessel rdf:type owl:Class ;
+                       rdfs:subClassOf nuci:PrimaryCircuitElement ;
+                       rdfs:comment "Pool-type primary vessel operating near atmospheric pressure (typical of LFRs)."@en ;
+                       rdfs:label "Primary pool vessel"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ReactorCore
+nuci:ReactorCore rdf:type owl:Class ;
+                 rdfs:subClassOf nuci:PrimaryCircuitElement ;
+                 rdfs:comment "ISO 12749-1: Region of a nuclear reactor containing the nuclear fuel where the fission chain reaction takes place."@en ;
+                 rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.1.5.1"@en ;
+                 rdfs:label "Reactor core"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ReactorPressureVessel
+nuci:ReactorPressureVessel rdf:type owl:Class ;
+                           rdfs:subClassOf nuci:PrimaryCircuitElement ;
+                           rdfs:comment "ISO 12749-1: Pressurized vessel containing the reactor core and primary coolant."@en ;
+                           rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:21843:ed-2:v1:en:term:3.12"@en ;
+                           rdfs:label "RPV"@en ,
+                                      "Reactor pressure vessel"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ReflectorAssembly
+nuci:ReflectorAssembly rdf:type owl:Class ;
+                       rdfs:subClassOf nuci:CoreComponent ;
+                       rdfs:comment "ISO 12749-1: Assembly placed around the reactor core to scatter escaping neutrons back into the core."@en ;
+                       rdfs:label "Reflector assembly"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ReflectorMaterial
+nuci:ReflectorMaterial rdf:type owl:Class ;
+                       rdfs:subClassOf nuci:MaterialOrMedium ;
+                       rdfs:comment "A reflector in a nuclear reactor is a layer of unfueled material surrounding the core. Its primary purpose is to scatter neutrons that escape the core, returning some of them back into the core to help sustain the chain reaction."@en ;
+                       rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:10878:ed-1:v1:en:term:1.23"@en ;
+                       rdfs:label "Reflector material"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#SecondaryCircuitElement
+nuci:SecondaryCircuitElement rdf:type owl:Class ;
+                             rdfs:subClassOf nuci:CircuitElement ;
+                             rdfs:comment "Component belonging to the secondary power-conversion (steam/water) system."@en ;
+                             rdfs:label "Secondary circuit element"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#SteamGenerator
+nuci:SteamGenerator rdf:type owl:Class ;
+                    rdfs:subClassOf nuci:SecondaryCircuitElement ;
+                    rdfs:comment "ISO 12749-1: Heat exchanger transferring thermal energy from the primary coolant to produce secondary steam."@en ;
+                    rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:11086:ed-1:v1:en:term:26.12"@en ;
+                    rdfs:label "Steam generator"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#SteamTurbine
+nuci:SteamTurbine rdf:type owl:Class ;
+                  rdfs:subClassOf nuci:SecondaryCircuitElement ;
+                  rdfs:comment "Turbine converting thermal energy of steam into mechanical shaft work."@en ;
+                  rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.4.10"@en ;
+                  rdfs:label "Steam turbine"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#StructuralMaterial
+nuci:StructuralMaterial rdf:type owl:Class ;
+                        rdfs:subClassOf nuci:MaterialOrMedium ;
+                        rdfs:comment "The materials used to encase the fuel in fuel rods, to hold fuel rods together in fuel assemblies, and to hold fuel assemblies in place are all considered ‘core structural materials’, as are the materials used in control rods and core monitoring instruments and their supporting structures."@en ;
+                        rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12402:-6:ed-2:v1:en:term:3.21"@en ;
+                        rdfs:label "Structural material"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ThermalReactor
+nuci:ThermalReactor rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( nuci:NuclearReactor
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty nuci:hasSpectrum ;
+                                                                 owl:hasValue nuci:ThermalSpectrum
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] ;
+                    rdfs:subClassOf nuci:NuclearReactor ;
+                    rdfs:comment "ISO 12749-1: Nuclear reactor in which fission is induced predominantly by thermal neutrons."@en ;
+                    rdfs:isDefinedBy "https://www.iso.org/obp/ui/#iso:std:iso:12749:-5:ed-2:v1:en:term:3.3.1.8"@en ;
+                    rdfs:label "Thermal reactor"@en .
+
+
+###  http://xmlns.com/foaf/0.1/Organization
+foaf:Organization rdf:type owl:Class ;
+                  rdfs:comment "An organization, company, or research consortium (FOAF vocabulary)."@en ;
+                  rdfs:label "Organization"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/nuclear-ontology#ABWR_Kashiwazaki
+nuci:ABWR_Kashiwazaki rdf:type owl:NamedIndividual ,
+                               nuci:BoilingWaterReactor ;
+                      nuci:designedBy nuci:Org_GEHitachi ;
+                      nuci:hasContainment nuci:Building_ABWR ;
+                      nuci:hasCoolant nuci:Mat_LightWater ;
+                      nuci:hasModerator nuci:Mat_LightWater ;
+                      nuci:hasPrimarySystem nuci:Core_ABWR ,
+                                            nuci:RPV_ABWR ;
+                      nuci:hasSecondarySystem nuci:Turbine_ABWR ;
+                      nuci:hasSpectrum nuci:ThermalSpectrum ;
+                      nuci:hasCoolantPhaseChange "true"^^xsd:boolean ;
+                      nuci:hasSeparateSteamGenerator "false"^^xsd:boolean ;
+                      nuci:outletTemperatureC 288 ;
+                      nuci:primaryPressureBar 71.0 ;
+                      nuci:thermalEfficiencyPct 34.2 ;
+                      rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q379393"@en ;
+                      rdfs:label "ABWR (Kashiwazaki-Kariwa 6/7)"@en ;
+                      foaf:homepage <https://aris.iaea.org/> ;
+                      foaf:name "ABWR (Kashiwazaki-Kariwa 6/7)" .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ALFRED_Demonstrator
+nuci:ALFRED_Demonstrator rdf:type owl:NamedIndividual ,
+                                  nuci:LeadCooledFastReactor ;
+                         nuci:designedBy nuci:Org_FALCON_Consortium ;
+                         nuci:hasContainment nuci:Building_ALFRED ;
+                         nuci:hasCoolant nuci:Mat_LiquidLead ;
+                         nuci:hasModerator nuci:Unmoderated ;
+                         nuci:hasPrimarySystem nuci:Core_ALFRED ,
+                                               nuci:PoolVessel_ALFRED ;
+                         nuci:hasSecondarySystem nuci:SteamGen_ALFRED ,
+                                                 nuci:Turbine_ALFRED ;
+                         nuci:hasSpectrum nuci:FastSpectrum ;
+                         nuci:hasCoolantPhaseChange "false"^^xsd:boolean ;
+                         nuci:hasSeparateSteamGenerator "false"^^xsd:boolean ;
+                         nuci:outletTemperatureC 480 ;
+                         nuci:primaryPressureBar 1.0 ;
+                         nuci:thermalEfficiencyPct 40.0 ;
+                         rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q116044260"@en ;
+                         rdfs:label "ALFRED (Advanced Lead Fast Reactor)"@en ;
+                         foaf:homepage <https://www.alfred-reactor.eu/> ;
+                         foaf:name "ALFRED (Advanced Lead Fast Reactor)" .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#AP1000_Vogtle3
+nuci:AP1000_Vogtle3 rdf:type owl:NamedIndividual ,
+                             nuci:PressurizedWaterReactor ;
+                    nuci:designedBy nuci:Org_Westinghouse ;
+                    nuci:hasContainment nuci:Building_AP1000 ;
+                    nuci:hasCoolant nuci:Mat_LightWater ;
+                    nuci:hasModerator nuci:Mat_LightWater ;
+                    nuci:hasPrimarySystem nuci:Core_AP1000 ,
+                                          nuci:Pressurizer_AP1000 ,
+                                          nuci:RPV_AP1000 ;
+                    nuci:hasSecondarySystem nuci:SteamGen_AP1000 ,
+                                            nuci:Turbine_AP1000 ;
+                    nuci:hasSpectrum nuci:ThermalSpectrum ;
+                    nuci:hasCoolantPhaseChange "false"^^xsd:boolean ;
+                    nuci:hasSeparateSteamGenerator "true"^^xsd:boolean ;
+                    nuci:outletTemperatureC 321 ;
+                    nuci:primaryPressureBar 155.0 ;
+                    nuci:thermalEfficiencyPct 32.8 ;
+                    rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q2407170"@en ;
+                    rdfs:label "AP1000 Westinghouse  (Vogtle Unit 3)"@en ;
+                    foaf:homepage <https://aris.iaea.org/> ;
+                    foaf:name "AP1000 Westinghouse  (Vogtle Unit 3)" .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Building_ABWR
+nuci:Building_ABWR rdf:type owl:NamedIndividual ,
+                            nuci:ContainmentAndBuilding ;
+                   nuci:madeOfMaterial nuci:Mat_ReinforcedConcrete ;
+                   rdfs:comment "Reinforced concrete containment vessel (RCCV) with drywell and wetwell"@en ;
+                   rdfs:label "ABWR Reactor Building and RCCV Containment"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Building_ALFRED
+nuci:Building_ALFRED rdf:type owl:NamedIndividual ,
+                              nuci:ContainmentAndBuilding ;
+                     nuci:madeOfMaterial nuci:Mat_ReinforcedConcrete ;
+                     rdfs:comment "Reactor pit equipped with passive Decay Heat Removal (DHR) system"@en ;
+                     rdfs:label "ALFRED Reactor Building and Containment Pit"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Building_AP1000
+nuci:Building_AP1000 rdf:type owl:NamedIndividual ,
+                              nuci:ContainmentAndBuilding ;
+                     nuci:madeOfMaterial nuci:Mat_ReinforcedConcrete ;
+                     rdfs:comment "Inner steel containment vessel + reinforced concrete Shield Building + PXS tank"@en ;
+                     rdfs:label "AP1000 Reactor Building and Double Containment"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ControlRods_ABWR
+nuci:ControlRods_ABWR rdf:type owl:NamedIndividual ,
+                               nuci:ControlRodAssembly ;
+                      nuci:madeOfMaterial nuci:Mat_BoronCarbide ;
+                      rdfs:comment "Inserted from below by fine-motion control rod drives (FMCRD)"@en ;
+                      rdfs:label "ABWR Cruciform Control Rods"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ControlRods_ALFRED
+nuci:ControlRods_ALFRED rdf:type owl:NamedIndividual ,
+                                 nuci:ControlRodAssembly ;
+                        nuci:madeOfMaterial nuci:Mat_BoronCarbide_Enr ;
+                        rdfs:comment "Redundant Control Rod (CR) and Safety Rod (SR) systems for fast-spectrum shutdown"@en ;
+                        rdfs:label "ALFRED Control and Safety Rods"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ControlRods_AP1000
+nuci:ControlRods_AP1000 rdf:type owl:NamedIndividual ,
+                                 nuci:ControlRodAssembly ;
+                        nuci:madeOfMaterial nuci:Mat_AgInCd ;
+                        rdfs:comment "Gray and black rod cluster control assemblies for regulation and SCRAM"@en ;
+                        rdfs:label "AP1000 Control Rods"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Core_ABWR
+nuci:Core_ABWR rdf:type owl:NamedIndividual ,
+                        nuci:ReactorCore ;
+               nuci:hasCoreComponent nuci:ControlRods_ABWR ,
+                                     nuci:Moderator_ABWR ;
+               nuci:hasFuel nuci:Fuel_ABWR ;
+               rdfs:comment "Direct-boiling core (872 fuel assemblies)"@en ;
+               rdfs:label "ABWR Core"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Core_ALFRED
+nuci:Core_ALFRED rdf:type owl:NamedIndividual ,
+                          nuci:ReactorCore ;
+                 nuci:hasCoreComponent nuci:ControlRods_ALFRED ,
+                                       nuci:Reflector_ALFRED ;
+                 nuci:hasFuel nuci:Fuel_ALFRED ;
+                 rdfs:comment "Compact hexagonal fast-spectrum core without moderator"@en ;
+                 rdfs:label "ALFRED Fast Core"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Core_AP1000
+nuci:Core_AP1000 rdf:type owl:NamedIndividual ,
+                          nuci:ReactorCore ;
+                 nuci:hasCoreComponent nuci:ControlRods_AP1000 ,
+                                       nuci:Moderator_AP1000 ;
+                 nuci:hasFuel nuci:Fuel_AP1000 ;
+                 rdfs:comment "Thermal light-water core (157 fuel assemblies)"@en ;
+                 rdfs:label "AP1000 Core"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#FastSpectrum
+nuci:FastSpectrum rdf:type owl:NamedIndividual ,
+                           nuci:NeutronSpectrum ;
+                  owl:differentFrom nuci:ThermalSpectrum ;
+                  rdfs:isDefinedBy "https://www.iso.org/obp/ui#iso:std:iso:12749:-5:ed-2:v1:en:term:3.2.19"@en ;
+                  rdfs:label "Fast spectrum"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Fuel_ABWR
+nuci:Fuel_ABWR rdf:type owl:NamedIndividual ,
+                        nuci:FuelAssembly ;
+               nuci:madeOfMaterial nuci:Mat_UO2_LEU ;
+               rdfs:comment "Channeled fuel bundles with ceramic UO2 pellets in Zircaloy-2 cladding"@en ;
+               rdfs:label "ABWR Fuel Assemblies (9x9)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Fuel_ALFRED
+nuci:Fuel_ALFRED rdf:type owl:NamedIndividual ,
+                          nuci:FuelAssembly ;
+                 nuci:madeOfMaterial nuci:Mat_MOX_Fuel ;
+                 rdfs:comment "171 wrapped hexagonal assemblies with tungsten ballast against buoyancy in liquid lead"@en ;
+                 rdfs:label "ALFRED Hexagonal Fuel Assemblies"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Fuel_AP1000
+nuci:Fuel_AP1000 rdf:type owl:NamedIndividual ,
+                          nuci:FuelAssembly ;
+                 nuci:madeOfMaterial nuci:Mat_UO2_LEU ;
+                 rdfs:comment "Square RFA-2 assemblies with ceramic UO2 pellets in ZIRLO cladding"@en ;
+                 rdfs:label "AP1000 Fuel Assemblies (17x17)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_AgInCd
+nuci:Mat_AgInCd rdf:type owl:NamedIndividual ,
+                         nuci:AbsorberMaterial ;
+                rdfs:comment "Thermal neutron absorber alloy (80% Ag, 15% In, 5% Cd)."@en ;
+                rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q28455666"@en ;
+                rdfs:label "Silver-Indium-Cadmium Alloy (Ag-In-Cd)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_BoronCarbide
+nuci:Mat_BoronCarbide rdf:type owl:NamedIndividual ,
+                               nuci:AbsorberMaterial ;
+                      rdfs:comment "Natural boron carbide neutron absorber."@en ;
+                      rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q417399"@en ;
+                      rdfs:label "Boron Carbide (B4C)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_BoronCarbide_Enr
+nuci:Mat_BoronCarbide_Enr rdf:type owl:NamedIndividual ,
+                                   nuci:AbsorberMaterial ;
+                          rdfs:comment "Boron carbide enriched in B-10 for high absorption cross section in fast neutron spectra."@en ;
+                          rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q417399"@en ;
+                          rdfs:label "B-10 Enriched Boron Carbide"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_LightWater
+nuci:Mat_LightWater rdf:type owl:NamedIndividual ,
+                             nuci:Coolant ,
+                             nuci:Moderator ;
+                    rdfs:comment "Ordinary water acting as both primary coolant and neutron moderator in LWRs."@en ;
+                    rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q3100716"@en ;
+                    rdfs:label "Light Water (H2O)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_LiquidLead
+nuci:Mat_LiquidLead rdf:type owl:NamedIndividual ,
+                             nuci:Coolant ;
+                    rdfs:comment "Molten heavy-metal coolant with high boiling point (1749 °C) and low neutron moderation."@en ;
+                    rdfs:isDefinedBy "http://www.wikidata.org/entity/Q708"@en ;
+                    rdfs:label "Liquid Lead (Pb)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_MOX_Fuel
+nuci:Mat_MOX_Fuel rdf:type owl:NamedIndividual ,
+                           nuci:FuelMaterial ;
+                  rdfs:comment "Mixed uranium and plutonium oxide fuel in 15-15Ti austenitic steel cladding."@en ;
+                  rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q898519"@en ;
+                  rdfs:label "MOX Fuel (UO2-PuO2)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_ReinforcedConcrete
+nuci:Mat_ReinforcedConcrete rdf:type owl:NamedIndividual ,
+                                     nuci:StructuralMaterial ;
+                            rdfs:comment "Steel-reinforced structural concrete used in reactor buildings and containments."@en ;
+                            rdfs:isDefinedBy "http://www.wikidata.org/entity/Q184190"@en ;
+                            rdfs:label "Reinforced Concrete"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_UO2_LEU
+nuci:Mat_UO2_LEU rdf:type owl:NamedIndividual ,
+                          nuci:FuelMaterial ;
+                 rdfs:comment "Ceramic uranium dioxide fuel (<5% U-235 enrichment) used in LWRs."@en ;
+                 rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q378379"@en ;
+                 rdfs:label "Low-Enriched Uranium Dioxide (UO2)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Mat_YttriaZirconia
+nuci:Mat_YttriaZirconia rdf:type owl:NamedIndividual ,
+                                 nuci:ReflectorMaterial ;
+                        rdfs:comment "High-temperature ceramic reflector material for fast neutron cores."@en ;
+                        rdfs:isDefinedBy "https://www.wikidata.org/wiki/Q4383445"@en ;
+                        rdfs:label "Yttria-Stabilized Zirconia (YSZ)"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Moderator_ABWR
+nuci:Moderator_ABWR rdf:type owl:NamedIndividual ,
+                             nuci:ModeratorMedium ;
+                    nuci:madeOfMaterial nuci:Mat_LightWater ;
+                    rdfs:comment "Boiling light water / steam two-phase mixture in the core"@en ;
+                    rdfs:label "ABWR Two-Phase Moderator"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Moderator_AP1000
+nuci:Moderator_AP1000 rdf:type owl:NamedIndividual ,
+                               nuci:ModeratorMedium ;
+                      nuci:madeOfMaterial nuci:Mat_LightWater ;
+                      rdfs:comment "Subcooled liquid light water in the core"@en ;
+                      rdfs:label "AP1000 Primary Moderator"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Org_FALCON_Consortium
+nuci:Org_FALCON_Consortium rdf:type owl:NamedIndividual ,
+                                    foaf:Organization ;
+                           rdfs:label "FALCON Consortium"@en ;
+                           foaf:homepage <https://www.alfred-reactor.eu/> ;
+                           foaf:name "FALCON Consortium (Ansaldo Nucleare, ENEA, RATEN ICN)" .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Org_GEHitachi
+nuci:Org_GEHitachi rdf:type owl:NamedIndividual ,
+                            foaf:Organization ;
+                   rdfs:label "GE Hitachi Nuclear Energy"@en ;
+                   rdfs:seeAlso wd:Q1135147 ;
+                   foaf:homepage <https://www.gevernova.com/nuclear> ;
+                   foaf:name "GE Hitachi Nuclear Energy" .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Org_Westinghouse
+nuci:Org_Westinghouse rdf:type owl:NamedIndividual ,
+                               foaf:Organization ;
+                      rdfs:label "Westinghouse Electric Company"@en ;
+                      rdfs:seeAlso wd:Q2564935 ;
+                      foaf:homepage <https://www.westinghousenuclear.com/> ;
+                      foaf:name "Westinghouse Electric Company" .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#PoolVessel_ALFRED
+nuci:PoolVessel_ALFRED rdf:type owl:NamedIndividual ,
+                                nuci:PrimaryPoolVessel ;
+                       nuci:madeOfMaterial nuci:Mat_LiquidLead ;
+                       nuci:primaryPressureBar 1.0 ;
+                       rdfs:comment "Pool-type primary vessel operating at atmospheric pressure (1 bar)"@en ;
+                       rdfs:label "ALFRED Lead Pool Vessel"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Pressurizer_AP1000
+nuci:Pressurizer_AP1000 rdf:type owl:NamedIndividual ,
+                                 nuci:Pressurizer ;
+                        nuci:primaryPressureBar 155.0 ;
+                        rdfs:comment "Regulates primary pressure to prevent bulk boiling"@en ;
+                        rdfs:label "AP1000 Pressurizer"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#RPV_ABWR
+nuci:RPV_ABWR rdf:type owl:NamedIndividual ,
+                       nuci:ReactorPressureVessel ;
+              nuci:primaryPressureBar 71.0 ;
+              rdfs:comment "Includes internal steam separators, dryers, and 10 reactor internal pumps (RIP), at 71 bar"@en ;
+              rdfs:label "ABWR Reactor Pressure Vessel"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#RPV_AP1000
+nuci:RPV_AP1000 rdf:type owl:NamedIndividual ,
+                         nuci:ReactorPressureVessel ;
+                nuci:primaryPressureBar 155.0 ;
+                rdfs:comment "Internally clad steel pressure vessel, 155 bar"@en ;
+                rdfs:label "AP1000 Reactor Pressure Vessel"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Reflector_ALFRED
+nuci:Reflector_ALFRED rdf:type owl:NamedIndividual ,
+                               nuci:ReflectorAssembly ;
+                      nuci:madeOfMaterial nuci:Mat_YttriaZirconia ;
+                      rdfs:comment "Dummy reflector elements surrounding the active core to confine fast neutrons"@en ;
+                      rdfs:label "ALFRED Radial Reflector"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#SteamGen_ALFRED
+nuci:SteamGen_ALFRED rdf:type owl:NamedIndividual ,
+                              nuci:SteamGenerator ;
+                     rdfs:comment "Bayonet-tube steam generators immersed directly inside the primary lead pool"@en ;
+                     rdfs:label "ALFRED Integrated Steam Generators"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#SteamGen_AP1000
+nuci:SteamGen_AP1000 rdf:type owl:NamedIndividual ,
+                              nuci:SteamGenerator ;
+                     rdfs:comment "Separate U-tube primary-to-secondary heat exchangers"@en ;
+                     rdfs:label "AP1000 Steam Generators"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#ThermalSpectrum
+nuci:ThermalSpectrum rdf:type owl:NamedIndividual ,
+                              nuci:NeutronSpectrum ;
+                     rdfs:isDefinedBy "https://www.iso.org/obp/ui#iso:std:iso:12749:-5:ed-2:v1:en:term:3.2.18"@en ;
+                     rdfs:label "Thermal spectrum"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Turbine_ABWR
+nuci:Turbine_ABWR rdf:type owl:NamedIndividual ,
+                           nuci:SteamTurbine ;
+                  rdfs:comment "Receives saturated steam directly from the RPV (direct cycle)"@en ;
+                  rdfs:label "ABWR Direct-Cycle Steam Turbine"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Turbine_ALFRED
+nuci:Turbine_ALFRED rdf:type owl:NamedIndividual ,
+                             nuci:SteamTurbine ;
+                    rdfs:comment "Superheated water-steam secondary cycle with ~40% thermal efficiency"@en ;
+                    rdfs:label "ALFRED Superheated Steam Turbine"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Turbine_AP1000
+nuci:Turbine_AP1000 rdf:type owl:NamedIndividual ,
+                             nuci:SteamTurbine ;
+                    rdfs:comment "Fed by non-radioactive secondary steam"@en ;
+                    rdfs:label "AP1000 Steam Turbine"@en .
+
+
+###  http://www.semanticweb.org/nuclear-ontology#Unmoderated
+nuci:Unmoderated rdf:type owl:NamedIndividual ,
+                          nuci:Moderator ;
+                 rdfs:label "Unmoderated (no moderator)"@en .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( nuci:BoilingWaterReactor
+                nuci:LeadCooledFastReactor
+                nuci:PressurizedWaterReactor
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( nuci:CircuitElement
+                nuci:MaterialOrMedium
+                nuci:NeutronSpectrum
+                nuci:NuclearIsland
+                nuci:NuclearReactor
+                foaf:Organization
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
