@@ -15,6 +15,8 @@ LFR (Lead-cooled Fast Reactor) — ALFRED (Gen IV): spettro rapido (senza modera
 
 Ontologia IRI: http://www.semanticweb.org/nuclear-ontology#
 
+Diagramma Miro: https://miro.com/app/board/uXjVEEr1TII=/?share_link_id=724320214507
+
 Prefisso: nuci:
 
 Classi Principali (TBox)
