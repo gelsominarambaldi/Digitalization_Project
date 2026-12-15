@@ -76,6 +76,6 @@ Schede tecniche di reattori di IV generazione e in fase di design sul database A
 Wikidata (per riconciliazione Linked Open Data tramite owl:sameAs)
 
 ISO 12749-5:2018(en)
-Nuclear energy, nuclear technologies, and radiological protection — Vocabulary — Part 5: Nuclear reactors
+Nuclear energy, nuclear technologies, and radiological protection — Vocabulary — Part 5: Nuclear reactors: https://www.iso.org/obp/ui#iso:std:iso:12749:-5:ed-1:v1:en:sec:3.9.12
 
 NRC (Nuclear Regulatory Commission) glossary: https://www.nrc.gov/education-regulatory-research/glossary
