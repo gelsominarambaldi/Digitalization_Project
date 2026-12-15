@@ -69,7 +69,7 @@ Branch personali: ogni membro lavora e carica le proprie modifiche sul proprio b
 
 Sistema informativo sui reattori di potenza (PRIS) dell'IAEA: https://pris-stats.iaea.org/
 
-Associazione Mondiale Nucleare (WNA)
+Associazione Mondiale Nucleare (WNA): https://world-nuclear.org/nuclear-reactor-database/summary
 
 Schede tecniche di reattori di IV generazione e in fase di design sul database ARIS (Advanced Reactors Information System) https://aris.iaea.org/TechnicalData/
 
