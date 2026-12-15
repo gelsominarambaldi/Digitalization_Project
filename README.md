@@ -78,4 +78,4 @@ Wikidata (per riconciliazione Linked Open Data tramite owl:sameAs)
 ISO 12749-5:2018(en)
 Nuclear energy, nuclear technologies, and radiological protection — Vocabulary — Part 5: Nuclear reactors
 
-NRC (Nuclear Regulatory Commission) glossary
+NRC (Nuclear Regulatory Commission) glossary: https://www.nrc.gov/education-regulatory-research/glossary
