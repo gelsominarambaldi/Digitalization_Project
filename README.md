@@ -67,11 +67,11 @@ Branch personali: ogni membro lavora e carica le proprie modifiche sul proprio b
 
 📚 Fonti Dati Utilizzate
 
-Sistema informativo sui reattori di potenza (PRIS) dell'IAEA: https://aris.iaea.org/TechnicalData/
+Sistema informativo sui reattori di potenza (PRIS) dell'IAEA 
 
 Associazione Mondiale Nucleare (WNA)
 
-Schede tecniche di reattori di IV generazione e in fase di design sul database ARIS (Advanced Reactors Information System)
+Schede tecniche di reattori di IV generazione e in fase di design sul database ARIS (Advanced Reactors Information System) https://aris.iaea.org/TechnicalData/
 
 Wikidata (per riconciliazione Linked Open Data tramite owl:sameAs)
 
