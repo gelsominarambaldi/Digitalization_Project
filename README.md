@@ -67,7 +67,7 @@ Branch personali: ogni membro lavora e carica le proprie modifiche sul proprio b
 
 📚 Fonti Dati Utilizzate
 
-Sistema informativo sui reattori di potenza (PRIS) dell'IAEA 
+Sistema informativo sui reattori di potenza (PRIS) dell'IAEA: https://pris-stats.iaea.org/
 
 Associazione Mondiale Nucleare (WNA)
 
