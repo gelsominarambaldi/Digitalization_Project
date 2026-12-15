@@ -73,7 +73,7 @@ Associazione Mondiale Nucleare (WNA): https://world-nuclear.org/nuclear-reactor-
 
 Schede tecniche di reattori di IV generazione e in fase di design sul database ARIS (Advanced Reactors Information System) https://aris.iaea.org/TechnicalData/
 
-Wikidata (per riconciliazione Linked Open Data tramite owl:sameAs)
+Wikidata (per riconciliazione Linked Open Data tramite owl:sameAs): https://www.wikidata.org/wiki/Wikidata:Main_Page
 
 ISO 12749-5:2018(en)
 Nuclear energy, nuclear technologies, and radiological protection — Vocabulary — Part 5: Nuclear reactors: https://www.iso.org/obp/ui#iso:std:iso:12749:-5:ed-1:v1:en:sec:3.9.12
