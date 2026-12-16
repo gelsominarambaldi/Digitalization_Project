@@ -13,8 +13,6 @@ LFR (Lead-cooled Fast Reactor) — ALFRED (Gen IV): spettro rapido (senza modera
 
 🏗️ Struttura dell'Ontologia
 
-IRI ontologia: https://raw.githubusercontent.com/gelsominarambaldi/Digitalization_Project/refs/heads/main/nuclear_ontology.ttl
-
 Diagramma Miro: https://miro.com/app/board/uXjVEEr1TII=/?share_link_id=724320214507
 
 Prefisso: nuci:
@@ -42,8 +40,6 @@ Disgiunzione: ThermalSpectrum e FastSpectrum sono dichiarate disgiunte (owl:disj
 📁Struttura del repository
 
 ├── README.md # Documentazione del progetto ├── progetto_3_reattori_edificio.ttl # File principale dell'ontologia (TBox + ABox in formato Turtle) ├── data/ # Dataset tabellari (Excel / CSV) per il mapping RDF └── query/ # Query SPARQL di validazione e query federate Wikidata
-
-🚀Vieni a Utilizzare l'Ontologia
 
 Visualizzazione e Ragionamento in Protetto
 Aprire Protégé e caricare il file .ttl (File -> Apri...).
