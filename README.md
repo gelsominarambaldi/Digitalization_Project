@@ -13,7 +13,7 @@ LFR (Lead-cooled Fast Reactor) — ALFRED (Gen IV): spettro rapido (senza modera
 
 🏗️ Struttura dell'Ontologia
 
-IRI ontologia: 
+IRI ontologia: https://raw.githubusercontent.com/gelsominarambaldi/Digitalization_Project/refs/heads/main/nuclear_ontology.ttl
 
 Diagramma Miro: https://miro.com/app/board/uXjVEEr1TII=/?share_link_id=724320214507
 
